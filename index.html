@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity FC | 3D Football</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 3D Match Container -->
+    <div id="game-container"></div>
+
+    <!-- UI Overlay -->
+    <div id="ui-layer">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <h1 class="glitch" data-text="ANTIGRAVITY FC">ANTIGRAVITY FC</h1>
+            <div class="menu-buttons">
+                <button onclick="showScreen('team-setup')">TAKIMINI OLUŞTUR</button>
+                <button onclick="startGame()">MAÇA BAŞLA</button>
+            </div>
+        </div>
+
+        <!-- Team Setup -->
+        <div id="team-setup" class="screen">
+            <h2>TAKIMINI TASARLA</h2>
+            <div class="setup-grid">
+                <div class="input-group">
+                    <label>TAKIM ADI</label>
+                    <input type="text" id="team-name" placeholder="Efsane Takım">
+                </div>
+                <div class="input-group">
+                    <label>ANA RENK</label>
+                    <input type="color" id="primary-color" value="#00ff88">
+                </div>
+                <div class="input-group">
+                    <label>İKİNCİ RENK</label>
+                    <input type="color" id="secondary-color" value="#1a1a1a">
+                </div>
+            </div>
+            <div class="menu-buttons">
+                <button onclick="saveTeam()">KAYDET</button>
+                <button onclick="showScreen('main-menu')">GERİ</button>
+            </div>
+        </div>
+
+        <!-- HUD (Match) -->
+        <div id="hud" class="screen">
+            <div class="scoreboard">
+                <div class="team-info home">
+                    <span id="home-name">ANTIGRAVITY</span>
+                    <span id="home-score">0</span>
+                </div>
+                <div class="timer">90:00</div>
+                <div class="team-info away">
+                    <span id="away-score">0</span>
+                    <span id="away-name">RAKİB</span>
+                </div>
+            </div>
+            <div class="controls-hint">
+                [WASD] Hareket | [BOŞLUK] Şut | [E] Pas
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js (via CDN) -->
+    <script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.150.1/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.150.1/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
